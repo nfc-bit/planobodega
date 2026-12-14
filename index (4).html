@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano interactivo de inventarios y almacenamiento</title>
+<meta name="claude:search" content="Plano digital interactivo de un almacén de repuestos y consumibles para perforación de exploración minera. Se recorre desde la portada, se hace clic en las zonas del croquis y se abren paneles con el flujo, la clasificación ABC, la seguridad, los indicadores y una propuesta de mejora con vale de salida por QR. Estilo de plano técnico azul oscuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0e2f52;--line:#24507d;--sky:#8fd3ff;--pink:#ff5c8a;--ink:#ffffff;--soft:#b9cde3;--yel:#ffd166;--grn:#5fd39a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:600}
+a{color:var(--sky)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,.z:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===================== PORTADA ===================== -->
+<style>
+#portada{min-height:100vh;display:grid;grid-template-rows:1fr auto;background:
+ linear-gradient(var(--bg),var(--bg)) padding-box,
+ repeating-linear-gradient(0deg,transparent 0 39px,#123a63 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,#123a63 39px 40px)}
+#portada .in{max-width:1240px;margin:0 auto;padding:48px 20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){#portada .in{grid-template-columns:minmax(0,1fr)}}
+#portada h1{font-size:clamp(28px,4.2vw,46px);font-weight:300}
+#portada h1 b{font-weight:700;color:var(--sky)}
+.tag{display:inline-block;background:var(--pink);color:#0a2540;font-weight:700;font-size:14px;padding:4px 10px;border-radius:4px;margin-bottom:16px}
+.ficha{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:22px}
+.ficha dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;margin:0}
+.ficha dt{color:var(--soft);font-size:14px}
+.ficha dd{margin:0;font-weight:600}
+.entrar{margin-top:26px;background:var(--sky);color:#0a2540;border:0;border-radius:8px;padding:16px 28px;font-size:18px;font-weight:700}
+.entrar:hover{background:#fff}
+.portada-svg{width:100%;height:auto;display:block}
+.aviso{font-size:14px;color:var(--soft);margin-top:14px}
+</style>
+<section id="portada">
+ <div class="in">
+  <div>
+   <p style="color:var(--sky);font-weight:600;margin:0 0 10px">Inventarios y Almacenamiento · ficha 56660</p>
+   <h1>Plano digital interactivo de la gestión de inventarios y almacenamiento de <b id="pEmpresa">Diamantina Andes Perforación S.A.S.</b></h1>
+   <p style="color:var(--soft);max-width:56ch">Un recorrido por la bodega de repuestos y consumibles, desde que llega un repuesto a la bodega hasta que sale para la máquina de perforación.</p>
+   <div class="ficha">
+    <dl>
+     <dt>Empresa</dt><dd id="fEmpresa"></dd>
+     <dt>Sector</dt><dd>Servicios de perforación de exploración minera (perforación diamantina)</dd>
+     <dt>Ubicación</dt><dd>Segovia, Antioquia, Colombia</dd>
+     <dt>Productos y cargas</dt><dd>Coronas diamantadas, barras y tubería de perforación, repuestos hidráulicos, aceites, aditivos de lodo, cajas porta-testigos y EPP</dd>
+     <dt>Estudiante</dt><dd id="fEquipo"></dd>
+     <dt>Ficha</dt><dd id="fFicha"></dd>
+     <dt>Programa</dt><dd id="fPrograma"></dd>
+     <dt>Asignatura</dt><dd>Inventarios y Almacenamiento</dd>
+     <dt>Docente</dt><dd>Mary Jiménez</dd>
+    </dl>
+   </div>
+   <button class="entrar" id="btnEntrar">Entrar al plano →</button>
+  </div>
+  <svg class="portada-svg" viewBox="0 0 420 360" aria-hidden="true">
+   <g fill="none" stroke="#8fd3ff" stroke-width="2">
+    <path d="M30 320 L210 230 L390 320 L210 410Z" transform="translate(0,-60)"/>
+    <path d="M30 260 L30 120 L210 30 L390 120 L390 260"/>
+    <path d="M210 30 L210 170"/>
+    <path d="M30 120 L210 210 L390 120"/>
+   </g>
+   <g stroke="#ff5c8a" stroke-width="3">
+    <path d="M90 230 L90 160 M140 255 L140 185 M90 160 L140 185 M90 190 L140 215 M90 215 L140 240" fill="none"/>
+    <path d="M270 255 L270 185 M320 230 L320 160 M270 185 L320 160 M270 215 L320 190 M270 240 L320 215" fill="none"/>
+   </g>
+   <g fill="#8fd3ff"><rect x="185" y="250" width="50" height="24" rx="3"/><circle cx="195" cy="280" r="6"/><circle cx="225" cy="280" r="6"/></g>
+  </svg>
+ </div>
+</section>
+
+<!-- ===================== PLANO ===================== -->
+<style>
+#plano{display:none;min-height:100vh}
+#plano.on{display:block}
+.top{position:sticky;top:0;z-index:5;background:#081d33;border-bottom:1px solid var(--line)}
+.top .bar{max-width:1400px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;align-items:center;overflow-x:auto}
+.top .bar button{flex:none;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:14px;min-height:44px}
+.top .bar button:hover,.top .bar button.act{background:var(--sky);color:#0a2540;border-color:var(--sky)}
+.top .bar .home{background:var(--pink);border-color:var(--pink);color:#0a2540;font-weight:700}
+.wrap{max-width:1400px;margin:0 auto;padding:18px 16px 40px}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:12px}
+.head h2{font-size:clamp(24px,3.4vw,36px);font-weight:300;margin:0}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.tg{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-size:14px;min-height:44px}
+.tg[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
+.mapbox{background:#071a2e;border:1px solid var(--line);border-radius:10px;padding:10px}
+#map{width:100%;height:auto;display:block}
+.z{cursor:pointer}
+.z rect,.z path.zr{transition:fill .15s}
+.z:hover rect,.z:hover path.zr{fill:#1d4a78}
+.lbl{font:600 15px "Hanken Grotesk",sans-serif;fill:#fff;pointer-events:none}
+.sub{font:400 12px "Hanken Grotesk",sans-serif;fill:#b9cde3;pointer-events:none}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--soft);margin-top:10px}
+.leg i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.hint{font-size:14px;color:var(--soft);margin:6px 0 0}
+</style>
+<section id="plano">
+ <nav class="top" aria-label="Secciones del plano">
+  <div class="bar" id="nav"></div>
+ </nav>
+ <div class="wrap">
+  <div class="head">
+   <h2 id="mapTitle">Plano actual de la bodega</h2>
+   <div class="toggles">
+    <button class="tg" id="tActual" aria-pressed="true">Distribución actual</button>
+    <button class="tg" id="tProp" aria-pressed="false">Distribución propuesta</button>
+    <button class="tg" id="tFlujo" aria-pressed="true">Flujo</button>
+    <button class="tg" id="tRiesgo" aria-pressed="false">Riesgos y señales</button>
+    <button class="tg" id="tABC" aria-pressed="false">Clasificación ABC</button>
+   </div>
+  </div>
+  <div class="mapbox">
+   <svg id="map" viewBox="-10 -10 920 650" role="img" aria-label="Croquis de la bodega de 18 por 12 metros"></svg>
+  </div>
+  <div class="leg">
+   <span><i style="background:var(--sky)"></i>Entrada del material</span>
+   <span><i style="background:var(--pink)"></i>Salida hacia la máquina</span>
+   <span><i style="background:#ffd166;height:2px;border-top:2px dashed #ffd166"></i>Movimiento de documentos</span>
+   <span><b style="color:var(--pink)">X</b> cruce · <b style="color:var(--yel)">R</b> retroceso · <b style="color:var(--grn)">E</b> espera</span>
+  </div>
+  <div id="rleg" class="leg" style="display:none;margin-top:12px"></div>
+  <p class="hint">Haz clic en cualquier zona del plano para ver qué se hace allí y su evidencia. Esquema a escala aproximada: cada cuadro de la cuadrícula equivale a 1 m (bodega de 18 m × 12 m, medida con flexómetro y pasos), por eso no es un plano arquitectónico exacto.</p>
+ </div>
+</section>
+
+<!-- ===================== PANEL ===================== -->
+<style>
+#veil{position:fixed;inset:0;background:rgba(3,12,24,.6);z-index:20;display:none}
+#veil.on{display:block}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(720px,100%);background:#fff;color:#10233a;z-index:21;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+#panel.on{transform:none}
+#panel header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--bg);color:#fff}
+#panel header h3{margin:0;font-size:22px;font-weight:600;flex:1}
+#panel header button{background:var(--pink);border:0;color:#0a2540;font-weight:700;border-radius:6px;min-width:44px;min-height:44px;font-size:20px}
+#pbody{overflow-y:auto;padding:20px 22px 40px}
+#pbody p,#pbody li{max-width:70ch}
+#pbody h4{font-size:18px;margin:22px 0 8px;color:#0a2540}
+#pbody table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+#pbody th,#pbody td{border-bottom:1px solid #d6e2ef;padding:6px 8px;text-align:left;vertical-align:top}
+#pbody th{background:#eaf3fb;font-weight:600}
+#pbody td.n{text-align:right;white-space:nowrap}
+.ev{border:2px dashed #8fb6d9;border-radius:8px;padding:14px;margin:14px 0;background:#f5f9fd;font-size:14px}
+.ev .et{font-weight:700;color:#0b4f8a;font-size:13px;margin-bottom:6px}
+.chip{display:inline-block;border-radius:4px;padding:1px 8px;font-size:13px;font-weight:700}
+.A{background:#ff5c8a;color:#fff}.B{background:#ffd166;color:#10233a}.C{background:#8fd3ff;color:#10233a}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{border-radius:8px;padding:14px;background:#eef5fb}
+.box.rec{background:#fff0f4;border-left:4px solid #ff5c8a}
+.box.hoy{border-left:4px solid #0b4f8a}
+.bars .r{display:grid;grid-template-columns:7em minmax(0,1fr) 4em;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bars .t{background:#e3edf7;border-radius:4px;height:20px;overflow:hidden}
+.bars .f{height:100%;background:#0b4f8a}
+.bars .f.p{background:#ff5c8a}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kpi div{background:#0a2540;color:#fff;border-radius:8px;padding:12px}
+.kpi b{display:block;font-size:30px;line-height:1.1;color:#8fd3ff}
+.kpi small{color:#b9cde3}
+.q{background:#f5f9fd;border-radius:8px;padding:10px 14px;margin:8px 0}
+.q b{color:#0b4f8a}
+.form{display:grid;gap:10px;background:#eef5fb;padding:14px;border-radius:8px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.form input,.form select{font:16px "Hanken Grotesk",sans-serif;padding:10px;border:1px solid #9db8d3;border-radius:6px;min-height:44px}
+.btn{background:#0a2540;color:#fff;border:0;border-radius:6px;padding:12px 16px;font-weight:700;min-height:44px}
+.btn.alt{background:#ff5c8a;color:#0a2540}
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.qrs .lab{border:2px solid #0a2540;border-radius:6px;padding:8px;text-align:center;font-size:12px;background:#fff}
+.qrs .lab div{display:flex;justify-content:center;margin-bottom:4px}
+.ref p{padding-left:2em;text-indent:-2em;margin:0 0 10px}
+.sign{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;margin:10px 0}
+.mini{font-size:13px;color:#4a6584}
+</style>
+<div id="veil"></div>
+<aside id="panel" aria-hidden="true" role="dialog" aria-labelledby="ptitle">
+ <header><h3 id="ptitle"></h3><button id="pclose" aria-label="Cerrar">×</button></header>
+ <div id="pbody"></div>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ====== EDITA AQUÍ TUS DATOS ====== */
+const CONFIG={
+ empresa:"Diamantina Andes Perforación S.A.S.",
+ integrantes:["Nombre completo del estudiante"],
+ ficha:"56660",
+ programa:"Nombre del programa"
+};
+/* ============================================= */
+
+const $=s=>document.querySelector(s);
+const setH=h=>{try{history.replaceState(null,"","#"+h)}catch(e){try{location.hash=h}catch(e2){}}};
+const NS="http://www.w3.org/2000/svg";
+$("#pEmpresa").textContent=CONFIG.empresa;
+$("#fEmpresa").textContent=CONFIG.empresa;
+$("#fEquipo").textContent=CONFIG.integrantes.join(" · ");
+$("#fFicha").textContent=CONFIG.ficha;
+$("#fPrograma").textContent=CONFIG.programa;
+
+/* ---------- datos ABC ---------- */
+const ABC=[
+["Corona diamantada HQ","und",18,1950000,"E1 (fondo)","E1 nuevo, gabinete con llave junto al alistamiento"],
+["Corona diamantada NQ","und",24,1450000,"E1 (fondo)","E1 nuevo, gabinete con llave junto al alistamiento"],
+["Barra de perforación NQ 3 m","und",14,760000,"Rack R1","Rack R1, nivel bajo (se deja)"],
+["Barra de perforación HQ 3 m","und",10,980000,"Rack R1","Rack R1, nivel bajo (se deja)"],
+["Aceite hidráulico ISO 68 (caneca 55 gal)","caneca",4,2300000,"Zona Q","Zona Q, sobre estiba antiderrame (se deja)"],
+["Escariador HQ","und",6,1100000,"E2","E1 nuevo, gabinete con llave"],
+["Aditivo polímero (cubeta 20 L)","cubeta",30,185000,"Zona Q","Zona Q, nivel cercano a la puerta"],
+["Bentonita (saco 50 kg)","saco",60,68000,"Fondo F","Fondo F, estiba al piso (se deja)"],
+["Cajas porta-testigos","und",120,32000,"Fondo F","Fondo F (se deja)"],
+["Grasa para roscas (cubeta 18 kg)","cubeta",12,320000,"Zona Q","Zona Q (se deja)"],
+["Tubo interior NQ","und",2,1300000,"Rack R1","Rack R1 (se deja)"],
+["Zapata de revestimiento HQ","und",3,850000,"E2","E2 (se deja)"],
+["Filtro hidráulico","und",16,145000,"E3","E3 (se deja)"],
+["Filtro de aire de motor","und",10,210000,"E3","E3 (se deja)"],
+["Manguera hidráulica 1/2\" ensamblada","und",20,95000,"E3","E3 (se deja)"],
+["Aceite de motor 15W-40 (cubeta 5 gal)","cubeta",6,260000,"Zona Q","Zona Q (se deja)"],
+["Caja de anillos (lifter case) HQ","und",25,45000,"E2","E2 (se deja)"],
+["Anillo extractor (lifter) NQ","und",40,28000,"E2","E2 (se deja)"],
+["Guantes de nitrilo","par",150,6500,"E4 (frente)","E4, pasa al fondo de la bodega"],
+["Gafas de seguridad","und",30,9000,"E4 (frente)","E4, pasa al fondo de la bodega"]
+];
+const fmt=n=>"$"+Math.round(n).toLocaleString("es-CO");
+let tot=0;const abc=ABC.map(r=>{const v=r[2]*r[3];tot+=v;return{n:r[0],u:r[1],q:r[2],c:r[3],v,ub:r[4],pr:r[5]}}).sort((a,b)=>b.v-a.v);
+let acc=0;abc.forEach(r=>{acc+=r.v;r.p=r.v/tot*100;r.ac=acc/tot*100;r.k=r.ac<=80.5?"A":r.ac<=95.5?"B":"C"});
+
+/* ---------- plano ---------- */
+const RIESGOS=[[705,45,"Caída de barras al sacarlas del nivel alto del rack"],[860,230,"Derrame de aceite o polímero en la zona Q"],[860,410,"Sobreesfuerzo al levantar sacos de bentonita de 50 kg"],[240,445,"Atrapamiento o golpes con el estibador en el portón"],[650,430,"Tropiezo con las estibas del pasillo"]];
+const SENALES=[[215,40,"#d62828","EXT"],[712,268,"#d62828","EXT"],[748,268,"#d62828","NF"],[60,612,"#2a9d5c","SAL"],[250,415,"#1d6fd1","EPP"],[860,268,"#ffd166","FDS"]];
+const map=$("#map");
+const st={mode:"actual",flujo:true,riesgo:false,abc:false};
+function el(t,a,parent){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(parent||map).appendChild(e);return e}
+function txt(x,y,s,cls,parent,anchor){const t=el("text",{x,y,class:cls||"lbl","text-anchor":anchor||"middle"},parent);t.textContent=s;return t}
+function zone(k,x,y,w,h,title,sub,opt){
+ opt=opt||{};
+ const g=el("g",{class:"z",tabindex:"0",role:"button","aria-label":title,"data-k":k});
+ el("rect",{x,y,width:w,height:h,rx:4,fill:opt.fill||"#123a63",stroke:opt.stroke||"#8fd3ff","stroke-width":opt.sw||1.5,"stroke-dasharray":opt.dash||"none"},g);
+ const vert=h>w*1.6;
+ if(vert){const t=txt(x+w/2,y+h/2,title,"lbl",g);t.setAttribute("transform",`rotate(-90 ${x+w/2} ${y+h/2})`);if(sub){const s=txt(x+w/2+16,y+h/2,sub,"sub",g);s.setAttribute("transform",`rotate(-90 ${x+w/2+16} ${y+h/2})`)}}
+ else{txt(x+w/2,y+h/2-(sub?4:-5),title,"lbl",g);if(sub)txt(x+w/2,y+h/2+14,sub,"sub",g)}
+ g.addEventListener("click",()=>open(k));
+ g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(k)}});
+ return g;
+}
+function arrow(d,color,dash){el("path",{d,fill:"none",stroke:color,"stroke-width":4,"stroke-linejoin":"round","stroke-dasharray":dash||"none","marker-end":`url(#m${color==="#ff5c8a"?"p":color==="#ffd166"?"y":"s"})`})}
+function mark(x,y,l,c){el("circle",{cx:x,cy:y,r:13,fill:c});const t=txt(x,y+5,l,"lbl");t.style.fill="#0a2540"}
+function step(x,y,n){el("circle",{cx:x,cy:y,r:11,fill:"#fff"});const t=txt(x,y+5,n,"lbl");t.style.fill="#0a2540";t.style.fontSize="13px"}
+const abcColor={A:"#ff5c8a",B:"#ffd166",C:"#8fd3ff"};
+
+function draw(){
+ map.innerHTML="";
+ const defs=el("defs",{});
+ [["s","#8fd3ff"],["p","#ff5c8a"],["y","#ffd166"]].forEach(([i,c])=>{const m=el("marker",{id:"m"+i,viewBox:"0 0 10 10",refX:"6",refY:"5",markerWidth:"4",markerHeight:"4",orient:"auto"},defs);el("path",{d:"M0 0L10 5L0 10Z",fill:c},m)});
+ // cuadrícula 1 m = 50 px
+ for(let x=0;x<=900;x+=50)el("line",{x1:x,y1:0,x2:x,y2:600,stroke:"#112f4f","stroke-width":1});
+ for(let y=0;y<=600;y+=50)el("line",{x1:0,y1:y,x2:900,y2:y,stroke:"#112f4f","stroke-width":1});
+ // muros
+ const prop=st.mode==="prop";
+ el("path",{d:prop?"M40 600 L0 600 L0 0 L900 0 L900 600 L880 600 M760 600 L230 600":"M40 600 L0 600 L0 0 L900 0 L900 600 L230 600",fill:"none",stroke:"#fff","stroke-width":6});
+ txt(135,628,"Portón 1 (4 m)","sub");
+ if(prop)txt(820,628,"Portón 2 nuevo","sub");
+ // cota
+ txt(450,624,"18 m","sub");txt(912,300,"12 m","sub","","start");
+
+ const C=k=>st.abc?abcColor[k]+"55":null;
+ zone("oficina",20,20,180,150,"Oficina","almacenista + PC");
+ zone("almacen",230,20,450,50,"Rack R1 · barras y tubería","cantilever, 2 niveles",{fill:C("A")||"#123a63"});
+ if(!prop){
+  zone("almacen",260,110,40,290,"E4 · EPP","guantes, gafas",{fill:C("C")||"#123a63"});
+  zone("almacen",380,110,40,290,"E3 · filtros","mangueras",{fill:C("B")||"#123a63"});
+  zone("almacen",500,110,40,290,"E2 · anillos","escariador, zapatas",{fill:C("B")||"#123a63"});
+  zone("almacen",620,110,40,290,"E1 · coronas","alto valor",{fill:C("A")||"#123a63"});
+ }else{
+  zone("almacen",260,110,40,290,"E1 · coronas","gabinete con llave",{fill:C("A")||"#123a63",stroke:"#ff5c8a",sw:3});
+  zone("almacen",380,110,40,290,"E2 · anillos","zapatas",{fill:C("B")||"#123a63"});
+  zone("almacen",500,110,40,290,"E3 · filtros","mangueras",{fill:C("B")||"#123a63"});
+  zone("almacen",620,110,40,290,"E4 · EPP","guantes, gafas",{fill:C("C")||"#123a63"});
+ }
+ zone("quimicos",730,20,150,230,"Zona Q","aceites y aditivos",{fill:C("A")||"#123a63",stroke:"#ffd166",sw:2.5});
+ zone("almacen",730,280,150,150,"Fondo F","bentonita y cajas",{fill:C("B")||"#123a63"});
+ zone("recepcion",20,430,210,150,"Recepción","descargue y revisión");
+ zone("picking",560,470,80,90,"Picking","alistamiento");
+ zone("packing",645,470,75,90,"Packing","embalaje");
+ if(!prop){
+  zone("despacho",250,470,180,110,"Despacho","comparte portón 1");
+  zone("cuarentena",450,500,90,80,"Cuarentena","esquina con cinta",{dash:"6 5",stroke:"#ffd166"});
+  // obstáculos
+  zone("riesgo",560,410,60,40,"Estibas","en el pasillo",{fill:"#5a2a3a",stroke:"#ff5c8a"});
+ }else{
+  zone("despacho",740,460,140,120,"Despacho","portón 2");
+  zone("cuarentena",20,280,180,110,"Cuarentena","jaula con malla",{stroke:"#ffd166",sw:2.5});
+ }
+ // columnas
+ [[440,240],[680,240]].forEach(([x,y])=>el("rect",{x,y,width:20,height:20,fill:"#fff"}));
+ txt(450,232,"columna","sub");
+
+ if(st.flujo){
+  if(!prop){
+   arrow("M135 640 L135 520","#8fd3ff"); step(150,610,"1");
+   arrow("M80 450 L80 180","#ffd166","8 6"); mark(60,300,"R","#ffd166");
+   mark(185,505,"E","#5fd39a");
+   arrow("M200 455 L340 425 L340 90 L695 90 L695 245","#8fd3ff"); step(340,250,"2");
+   arrow("M695 265 L695 455","#ff5c8a"); step(710,420,"3");
+   arrow("M560 515 L440 515","#ff5c8a"); step(500,500,"4");
+   arrow("M300 585 L215 640","#ff5c8a"); step(255,600,"5");
+   mark(180,590,"X","#ff5c8a");
+   mark(590,395,"R","#ffd166");
+  }else{
+   arrow("M135 640 L135 520","#8fd3ff"); step(150,610,"1");
+   arrow("M200 455 L340 430 L340 265","#8fd3ff"); step(355,350,"2");
+   arrow("M340 300 L340 440 L590 440 L590 465","#ff5c8a"); step(470,425,"3");
+   arrow("M640 515 L735 515","#ff5c8a"); step(690,540,"4");
+   arrow("M810 585 L810 640","#ff5c8a"); step(830,610,"5");
+   arrow("M110 430 L110 395","#ffd166","6 5");
+  }
+ }
+ if(st.riesgo){
+  RIESGOS.forEach(([x,y],i)=>{if(prop&&i===4)return;el("path",{d:`M${x} ${y-16} L${x+17} ${y+12} L${x-17} ${y+12}Z`,fill:"#ffd166",stroke:"#0a2540","stroke-width":2});const t=txt(x,y+8,String(i+1),"lbl");t.style.fill="#0a2540";t.style.fontSize="14px"});
+  SENALES.forEach(([x,y,c,l])=>{el("rect",{x:x-15,y:y-12,width:30,height:24,rx:3,fill:c,stroke:"#fff","stroke-width":2});const t=txt(x,y+4,l,"sub");t.style.fill=c==="#ffd166"?"#0a2540":"#fff";t.style.fontSize="10px";t.style.fontWeight="700"});
+ }
+ $("#rleg").style.display=st.riesgo?"block":"none";
+}
+$("#rleg").innerHTML="<b style='color:#ffd166'>Riesgos:</b> "+RIESGOS.map((r,i)=>`${i+1}. ${r[2]}`).join(" · ")+"<br><b style='color:#8fd3ff'>Señales:</b> EXT extintor · NF prohibido fumar · SAL salida de emergencia · EPP uso obligatorio de EPP · FDS carpeta de hojas de seguridad";
+draw();
+
+/* ---------- toggles ---------- */
+function setMode(m){st.mode=m;$("#tActual").setAttribute("aria-pressed",m==="actual");$("#tProp").setAttribute("aria-pressed",m==="prop");$("#mapTitle").textContent=m==="prop"?"Plano propuesto":"Plano actual de la bodega";draw()}
+$("#tActual").onclick=()=>setMode("actual");
+$("#tProp").onclick=()=>setMode("prop");
+[["tFlujo","flujo"],["tRiesgo","riesgo"],["tABC","abc"]].forEach(([id,k])=>{$("#"+id).onclick=e=>{st[k]=!st[k];e.currentTarget.setAttribute("aria-pressed",st[k]);draw()}});
+
+/* ---------- contenidos ---------- */
+const EV=(t,h)=>`<div class="ev"><div class="et">Evidencia · ${t}</div>${h}</div>`;
+const abcRows=abc.map((r,i)=>`<tr><td>${i+1}</td><td>${r.n}</td><td class="n">${r.q} ${r.u}</td><td class="n">${fmt(r.c)}</td><td class="n">${fmt(r.v)}</td><td class="n">${r.p.toFixed(1)} %</td><td class="n">${r.ac.toFixed(1)} %</td><td><span class="chip ${r.k}">${r.k}</span></td><td>${r.ub}</td><td>${r.pr}</td></tr>`).join("");
+const cnt=k=>abc.filter(r=>r.k===k).length, val=k=>abc.filter(r=>r.k===k).reduce((s,r)=>s+r.v,0);
+
+const P={
+flujo:{t:"2. Flujo de productos en el plano actual",h:`
+<p>En el plano actual seguí el recorrido de una <b>corona diamantada NQ</b>, que es de los repuestos que más se mueven y de los más costosos. La bodega mide más o menos 18 × 12 m y la dibujé como un esquema a escala aproximada (1 cuadro = 1 m), tomando las medidas con flexómetro y contando pasos, así que no es un plano arquitectónico exacto.</p>
+<h4>Recorrido paso a paso</h4>
+<ol>
+<li><b>Llegada.</b> El camión del proveedor entra por el portón 1, el único que tiene la bodega, y descarga en recepción.</li>
+<li><b>Ubicación.</b> Después de revisarla, el auxiliar la lleva hasta el estante E1, que está al fondo. Como hay estibas en el pasillo del frente, le toca dar la vuelta por el pasillo de arriba (unos 26 m de recorrido).</li>
+<li><b>Alistamiento.</b> Cuando el supervisor de la máquina la pide con el vale, el auxiliar vuelve hasta E1, la saca y la lleva a la mesa de picking.</li>
+<li><b>Embalaje y despacho.</b> Se empaca y pasa a despacho, que queda pegado a recepción.</li>
+<li><b>Salida.</b> Sale por el mismo portón 1 hacia la plataforma de perforación.</li>
+</ol>
+<h4>Lo que observé</h4>
+<ul>
+<li><b style="color:#d6336c">X · Cruce:</b> recepción y despacho usan el mismo portón. Si llega un proveedor mientras la camioneta está cargando para el turno, se cruzan el estibador, la gente y el vehículo.</li>
+<li><b style="color:#b58100">R · Retroceso:</b> la remisión del proveedor se lleva a la oficina para revisarla contra la orden de compra y después alguien tiene que devolverse a recepción. También hay retroceso en el pasillo bloqueado por estibas.</li>
+<li><b style="color:#2a8a5c">E · Espera:</b> si la remisión no coincide, el material se queda uno o dos días en recepción mientras compras confirma con el proveedor.</li>
+</ul>
+<p>Esto coincide con lo que plantea Mora (2016): en bodega los recorridos largos y los cruces de flujos son tiempo que no agrega valor y aumentan el riesgo de errores y accidentes.</p>
+<p class="mini">Con el botón «Distribución propuesta» se ve cómo quedaría el flujo con los cambios que planteo.</p>`},
+
+recepcion:{t:"4. Recepción y control del inventario",h:`
+<p>En recepción llegan sobre todo cuatro tipos de material: <b>herramienta de perforación</b> (coronas, escariadores, barras, tubo interior), <b>repuestos de la máquina</b> (filtros, mangueras, anillos), <b>lubricantes y aditivos de lodo</b> (aceite hidráulico, grasa, polímero, bentonita) y <b>consumibles</b> como cajas porta-testigos y EPP. Llega un despacho grande cada 15 días desde Medellín y pedidos pequeños cuando algo urge.</p>
+<h4>Cómo se verifica</h4>
+<ul>
+<li><b>Cantidad:</b> se cuenta todo contra la remisión del proveedor. Los sacos y las cubetas se cuentan por estiba y en las canecas se revisa el sello.</li>
+<li><b>Condición:</b> a las coronas se les mira la matriz de diamante y la rosca; a las barras, que no estén dobladas ni golpeadas en la rosca; a los químicos, fecha de vencimiento, etiqueta y que el envase no tenga fugas.</li>
+<li><b>Especificación:</b> con el calibrador se confirma el diámetro (NQ o HQ), porque una corona de otra medida no sirve en la máquina.</li>
+</ul>
+<h4>Documentos</h4>
+<p>Orden de compra (la hace compras), remisión o factura del proveedor, <b>acta de recepción</b> que llena el almacenista y, para lo que sale, el <b>vale de salida</b> firmado por el supervisor de la máquina. La entrada se registra en una hoja de Excel compartida que hace de kárdex.</p>
+<h4>Equipos y tecnología</h4>
+<p>Estibador hidráulico manual (2.500 kg), báscula de piso, flexómetro, calibrador pie de rey, computador con Excel, celular para fotos del material dañado y radio para hablar con la plataforma. No hay lector de código de barras ni software de inventarios.</p>
+${EV("Acta de recepción N.º 0412",`<table><tr><th>Ítem</th><th>Remisión</th><th>Recibido</th><th>Estado</th></tr><tr><td>Corona diamantada NQ</td><td class="n">10</td><td class="n">10</td><td>OK</td></tr><tr><td>Filtro hidráulico</td><td class="n">12</td><td class="n">11</td><td>Falta 1, se informa a compras</td></tr><tr><td>Aditivo polímero 20 L</td><td class="n">15</td><td class="n">15</td><td>1 cubeta golpeada, pasa a cuarentena</td></tr></table><span class="mini">Firma almacenista · Firma conductor proveedor</span>`)}
+<button class="btn alt" data-go="entrevista">Ver la entrevista al almacenista →</button>`},
+
+entrevista:{t:"Entrevista al almacenista",h:`
+<p class="mini">Entrevistado: almacenista, 6 años en el cargo, turno de día.</p>
+<div class="q"><b>¿Qué es lo que más reciben?</b><br>Coronas, barras y todo lo del lodo: bentonita y polímero. Eso es lo que más se gasta, porque con dos máquinas trabajando día y noche las coronas se acaban rápido, depende mucho de lo dura que esté la roca.</div>
+<div class="q"><b>¿Cómo revisan lo que llega?</b><br>Cuento todo contra la remisión. Las coronas las reviso una por una y con el calibrador miro que sí sean NQ o HQ. Si algo llega malo le tomo foto y lo pongo en la esquina de la cinta amarilla mientras compras habla con el proveedor.</div>
+<div class="q"><b>¿Dónde registran las entradas y salidas?</b><br>En un Excel. Las entradas las paso el mismo día. Las salidas se hacen con vale en papel, pero en el turno de noche a veces sacan cosas y el vale aparece al otro día, o no aparece.</div>
+<div class="q"><b>¿Cuándo hacen un pedido?</b><br>Cuando veo que queda poquito. No tenemos un mínimo fijo; uno ya sabe más o menos. El problema es que las coronas se demoran como 12 días en llegar.</div>
+<div class="q"><b>¿Lo primero que entra es lo primero que sale?</b><br>Con los aceites y el polímero sí trato, porque se vencen. Con lo demás no tanto, se coge lo que esté más a la mano.</div>
+<div class="q"><b>¿Qué es lo que más se agota?</b><br>Coronas NQ y filtros hidráulicos. Este año hubo dos veces que una máquina estuvo parada medio turno esperando una corona.</div>
+<div class="q"><b>¿Qué problemas ve en el almacén?</b><br>Que en los conteos no cuadran los anillos, los guantes y a veces una corona. También que todo entra y sale por el mismo portón, y que las coronas están al fondo cuando son lo que más piden.</div>
+<button class="btn" data-go="recepcion">← Volver a recepción</button>`},
+
+almacen:{t:"Zona de almacenamiento",h:`
+<p>El almacenamiento está repartido en un rack cantiléver de dos niveles para barras y tubería (R1), cuatro estanterías metálicas de 2 m de alto (E1 a E4), un área al fondo para lo que va en estiba (bentonita y cajas porta-testigos) y la zona Q para los químicos. Cada estante tiene una tarjeta con el nombre de lo que hay, pero las ubicaciones no tienen código y en el Excel no aparece dónde está cada cosa.</p>
+<p>Lo más pesado, como barras y sacos, va abajo o al piso, y lo liviano va arriba. Lo que no se cumple es que lo de más movimiento quede cerca del despacho: las coronas, que son lo más costoso y lo que más se pide, están en el estante más lejano.</p>
+${EV("Tarjeta de ubicación",`<b>E1 · Nivel 2 · Corona diamantada NQ</b><br>Stock según Excel: 16 und · Conteo 30-nov: 15 und · Diferencia: −1`)}
+<button class="btn alt" data-go="abc">Ver la clasificación ABC →</button>`},
+
+cuarentena:{t:"Cuarentena",h:`
+<p><b>Hoy no existe como zona formal.</b> Lo que llega dañado, incompleto o con dudas (por ejemplo, una cubeta golpeada o una corona con la rosca marcada) se deja en una esquina del frente marcada con cinta amarilla, al lado de despacho. El riesgo es que alguien coja algo de ahí sin saber que está retenido, porque esa esquina queda justo donde se alista lo que sale.</p>
+<p><b>Propuesta:</b> una jaula con malla y candado al lado de recepción, con un letrero de «Material retenido, no despachar» y una hoja donde se anote qué entró, por qué y qué se decidió (devolver al proveedor, reparar o dar de baja).</p>
+${EV("Registro de material retenido",`Fecha: 18-nov · Ítem: Aditivo polímero 20 L · Cant.: 1 · Motivo: envase golpeado, posible fuga · Decisión: cambio por el proveedor el 25-nov`)}`},
+
+picking:{t:"Picking (alistamiento)",h:`
+<p>El picking empieza cuando el supervisor de la máquina manda el vale de salida, en papel o por radio. El auxiliar recorre los estantes, saca lo pedido y lo deja en la mesa de alistamiento. Es picking por pedido: un vale a la vez, en el orden en que llegan.</p>
+<p>Lo que más demora es ir hasta E1 por las coronas y esquivar las estibas del pasillo. En un turno normal salen entre 6 y 9 vales.</p>
+${EV("Vale de salida N.º 2215",`Máquina: DDH-02 · Turno: noche · Solicita: supervisor de perforación<br>2 Coronas NQ · 4 anillos extractores NQ · 2 cubetas de polímero · 10 pares de guantes<br><span class="mini">Firma de quien recibe · Hora de entrega</span>`)}`},
+
+packing:{t:"Packing (embalaje)",h:`
+<p>No es un empaque comercial: se prepara el material para que aguante el viaje en camioneta por una vía destapada hasta la plataforma. Las coronas van en su caja original y dentro de una caja plástica con espuma, las barras se amarran en atados de cinco y los químicos van en una canasta con bandeja para que si algo se riega no caiga en la camioneta.</p>
+<p>Se pega al paquete una copia del vale para que en la plataforma revisen lo que les llegó.</p>
+${EV("Lista de chequeo de embalaje",`☑ Coronas en caja con espuma · ☑ Barras amarradas · ☑ Químicos en bandeja · ☑ Copia del vale pegada`)}`},
+
+despacho:{t:"Despacho",h:`
+<p>En el plano actual el despacho está justo al lado de recepción y usa el mismo portón. La camioneta de la plataforma se parquea ahí a cargar, y si en ese momento llega un proveedor hay que esperar o cargar con el camión al lado. Ese es el cruce que marqué con X.</p>
+<p><b>Propuesta:</b> pasar el despacho al costado derecho y abrir un segundo portón, para que lo que entra vaya por la izquierda y lo que sale por la derecha y el flujo quede en forma de U.</p>
+${EV("Planilla de despacho",`30-nov · Camioneta 3 · 07:10 · Vales 2213, 2214 · Recibe en plataforma: ayudante DDH-01`)}`},
+
+quimicos:{t:"Zona Q · aceites y aditivos",h:`
+<p>Es un cuarto aparte con piso en concreto y un pequeño dique alrededor para que, si se riega una caneca, el aceite no salga de ahí. Allí están el aceite hidráulico, el aceite de motor, la grasa para roscas y el polímero. Las canecas de 55 galones van sobre estiba antiderrame.</p>
+<p>Afuera de la puerta hay extintor, señal de no fumar y una carpeta con las <b>fichas de datos de seguridad (FDS)</b> de cada producto. En la revisión vi que dos FDS eran versiones viejas.</p>
+${EV("Control de vencimientos",`Polímero lote 2311 · vence 04-2027 · ubicado adelante (PEPS)<br>Polímero lote 2402 · vence 09-2027 · ubicado atrás`)}`},
+
+oficina:{t:"Oficina del almacenista",h:`
+<p>Aquí está el computador con el Excel de inventario, el archivador con las actas y los vales, y la radio. Es el punto donde se cruzan los papeles: la remisión del proveedor viene hasta aquí para compararla con la orden de compra y después alguien tiene que devolverse a recepción, y ese es el retroceso que marqué con R.</p>`},
+
+riesgo:{t:"Obstáculo · estibas en el pasillo",h:`<p>Son estibas vacías y sacos de bentonita que quedaron del último despacho y nunca volvieron al fondo. Cierran el pasillo del frente y obligan a dar la vuelta por arriba para llegar a E1, además de que son un riesgo de tropiezo. La propuesta es dejar ese pasillo libre y marcado con pintura en el piso.</p>`},
+
+zonas:{t:"3. Zonas del proceso",h:`
+<p>Cada zona del plano se puede tocar para ver qué se hace allí y una evidencia. Aquí están todas:</p>
+<div class="two">
+<button class="btn" data-go="recepcion">Recepción</button>
+<button class="btn" data-go="almacen">Almacenamiento</button>
+<button class="btn" data-go="cuarentena">Cuarentena</button>
+<button class="btn" data-go="picking">Picking</button>
+<button class="btn" data-go="packing">Packing</button>
+<button class="btn" data-go="despacho">Despacho</button>
+<button class="btn" data-go="quimicos">Zona Q químicos</button>
+<button class="btn" data-go="oficina">Oficina</button>
+</div>
+<p style="margin-top:14px">La cuarentena es la única zona que no existe formalmente: hoy es una esquina con cinta amarilla. En su botón explico cómo funciona y cómo la propongo.</p>`},
+
+gestion:{t:"5. Gestión del inventario",h:`
+<p>Esta infografía resume cómo se maneja hoy el inventario y qué recomiendo yo. Para la parte teórica me apoyé en Ballou (2004) y en Chopra y Meindl (2013).</p>
+<div class="two">
+<div class="box hoy"><h4 style="margin-top:0">Lo que hace la empresa hoy</h4>
+<p><b>Política:</b> no está escrita. Se pide «cuando queda poco» y según la experiencia del almacenista.</p>
+<p><b>Reposición:</b> revisión informal, más o menos cada 15 días, cuando se arma el pedido a Medellín.</p>
+<p><b>Rotación:</b> PEPS solo con aceites y polímero. Lo demás se saca de lo que esté a la mano.</p>
+<p><b>Demanda:</b> se atiende por vale de cada máquina, en el orden en que llega. Cuando algo se agota se hace un pedido urgente.</p></div>
+<div class="box rec"><h4 style="margin-top:0">Lo que recomiendo</h4>
+<p><b>Política:</b> por clase ABC. Los ítems A con revisión continua y punto de pedido; los B y C con revisión periódica cada 15 días, que coincide con el despacho grande.</p>
+<p><b>Reposición:</b> punto de pedido con stock de seguridad para los ítems A (cálculo abajo).</p>
+<p><b>Rotación:</b> PEPS para todo lo que vence y, en las coronas, control por serial para saber cuánto duró cada una.</p>
+<p><b>Demanda:</b> pronóstico sencillo con el consumo de los últimos 3 meses y vale digital con QR (ver la propuesta de mejora).</p></div>
+</div>
+<h4>Punto de pedido para los ítems A</h4>
+<p>Usé la fórmula básica PP = d × L + SS (Ballou, 2004), donde <i>d</i> es la demanda diaria, <i>L</i> el tiempo de entrega en días y <i>SS</i> el stock de seguridad. Como la operación trabaja los 30 días del mes, la demanda diaria sale de dividir el consumo mensual entre 30.</p>
+<table><tr><th>Ítem</th><th>d (und/día)</th><th>L (días)</th><th>SS</th><th>Punto de pedido</th></tr>
+<tr><td>Corona NQ</td><td class="n">24/30 = 0,8</td><td class="n">12</td><td class="n">4</td><td class="n"><b>14 und</b></td></tr>
+<tr><td>Corona HQ</td><td class="n">18/30 = 0,6</td><td class="n">12</td><td class="n">3</td><td class="n"><b>11 und</b></td></tr>
+<tr><td>Barra NQ</td><td class="n">14/30 ≈ 0,47</td><td class="n">10</td><td class="n">3</td><td class="n"><b>8 und</b></td></tr></table>
+<p class="mini">El stock de seguridad lo fijé con el criterio del almacenista: lo que gastan las dos máquinas en unos 5 días de roca dura. Más adelante se podría calcular con la desviación de la demanda cuando haya más datos.</p>
+<p>Con esto, por ejemplo, cuando queden 14 coronas NQ se hace el pedido sin esperar al despacho de los 15 días. Según la entrevista, este año la máquina se paró dos veces por falta de coronas, y eso fue justamente porque se pidió cuando ya quedaban muy pocas.</p>`},
+
+abc:{t:"6. Almacenamiento y clasificación ABC",h:`
+<p>Tomé una muestra de 20 referencias y las clasifiqué por el <b>valor de consumo mensual</b> (consumo mensual × costo unitario), que es el criterio más usado (Ballou, 2004). Las ordené de mayor a menor y calculé el porcentaje acumulado: A hasta cerca del 80 %, B hasta el 95 % y C el resto. Los costos son aproximados, en pesos colombianos.</p>
+<div class="kpi"><div><b>${cnt("A")}</b><small>ítems A · ${(val("A")/tot*100).toFixed(1)} % del valor</small></div><div><b>${cnt("B")}</b><small>ítems B · ${(val("B")/tot*100).toFixed(1)} % del valor</small></div><div><b>${cnt("C")}</b><small>ítems C · ${(val("C")/tot*100).toFixed(1)} % del valor</small></div></div>
+<div class="scroll"><table><tr><th>#</th><th>Ítem</th><th>Consumo/mes</th><th>Costo und.</th><th>Valor/mes</th><th>%</th><th>% acum.</th><th>Clase</th><th>Ubicación actual</th><th>Ubicación propuesta</th></tr>${abcRows}
+<tr><th></th><th>Total</th><th></th><th></th><th class="n">${fmt(tot)}</th><th class="n">100 %</th><th></th><th></th><th></th><th></th></tr></table></div>
+<h4>Qué cambiaría y por qué</h4>
+<p><b>Importancia y frecuencia:</b> las dos coronas suman casi la mitad del valor y son lo que más se pide, pero están en E1, el estante más lejano. Propongo cambiarlas de lugar con el EPP (E4), que es clase C. Así quedarían en el primer estante, al lado del alistamiento y en un gabinete con llave. Frazelle (2016) recomienda justamente ubicar lo de mayor rotación lo más cerca posible de la salida para reducir los recorridos.</p>
+<p><b>Peso:</b> las barras (15 a 23 kg cada una) siguen en el nivel bajo del rack y la bentonita (50 kg) en estiba al piso, para no levantarlas por encima de la cintura.</p>
+<p><b>Compatibilidad:</b> aceites, grasa y polímero se quedan en la zona Q, separados del resto y con dique, aunque el aceite y el polímero son A, porque lo que manda ahí es la seguridad y no la cercanía.</p>
+<p><b>Acceso:</b> el escariador (A) pasa al gabinete de las coronas porque casi siempre se pide junto con ellas.</p>
+<p class="mini">Con el botón «Clasificación ABC» del plano se colorean las zonas según la clase de lo que guardan: rosado A, amarillo B, azul C.</p>`},
+
+cargas:{t:"7. Tipos de cargas y manejo",h:`
+<p>Las cargas de la bodega son muy distintas entre sí, y eso cambia cómo se guardan y cómo se mueven:</p>
+<div class="scroll"><table><tr><th>Carga</th><th>Unidad de manejo</th><th>Dimensiones aprox.</th><th>Peso</th><th>Fragilidad</th><th>Conservación</th><th>Manejo y equipo</th></tr>
+<tr><td>Corona diamantada</td><td>Unidad en caja</td><td>Ø 7,6 a 9,6 cm × 15 cm</td><td>2 a 3 kg</td><td>Alta: la matriz se despica con golpes</td><td>Seca, en su caja</td><td>A mano, gabinete con llave por su valor</td></tr>
+<tr><td>Barra de perforación</td><td>Unidad o atado de 5</td><td>3 m de largo</td><td>NQ ≈ 15 kg · HQ ≈ 23 kg</td><td>Media: se dañan las roscas</td><td>Protectores de rosca puestos</td><td>Rack cantiléver; entre dos personas por el largo</td></tr>
+<tr><td>Aceite hidráulico</td><td>Caneca de 55 gal</td><td>Ø 58 × 88 cm</td><td>≈ 190 kg</td><td>Baja, pero se puede derramar</td><td>Bajo techo, con dique</td><td>Estibador hidráulico; nunca a mano</td></tr>
+<tr><td>Polímero y grasa</td><td>Cubeta</td><td>20 L / 18 kg</td><td>18 a 22 kg</td><td>Baja</td><td>Vence; PEPS</td><td>A mano, estante bajo de la zona Q</td></tr>
+<tr><td>Bentonita</td><td>Saco en estiba de 40</td><td>60 × 40 × 15 cm</td><td>50 kg</td><td>Baja, pero se humedece</td><td>Seca, sobre estiba</td><td>Estibador para la estiba; los sacos entre dos personas</td></tr>
+<tr><td>Cajas porta-testigos</td><td>Paquete de 10</td><td>1,1 m × 30 cm</td><td>≈ 1,5 kg c/u</td><td>Baja</td><td>Sin sol</td><td>A mano, estiba al fondo</td></tr>
+<tr><td>Filtros y mangueras</td><td>Unidad en caja</td><td>Varía</td><td>0,5 a 3 kg</td><td>Media</td><td>Empacados hasta su uso</td><td>Estantería metálica</td></tr>
+<tr><td>EPP</td><td>Caja de 50 pares</td><td>30 × 20 cm</td><td>Liviano</td><td>Baja</td><td>Limpio y seco</td><td>Estantería, nivel alto</td></tr></table></div>
+<p>Lo que más define el manejo es el peso. La Resolución 2400 de 1979 pone como máximo 25 kg de carga compacta para un trabajador, entonces un saco de bentonita de 50 kg no debería moverlo una sola persona, y las canecas siempre van con el estibador. El largo de las barras obliga a usar un rack cantiléver y no estantería normal. Las coronas, por su valor y porque son delicadas, piden un lugar cerrado y que se muevan sin golpes (Mora, 2016).</p>`},
+
+seguridad:{t:"8. Seguridad y señalización",h:`
+<p>En el plano se activan los riesgos y las señales con el botón «Riesgos y señales». Los principales riesgos que encontré son:</p>
+<ul>
+<li><b>Caída de barras</b> del rack si se sacan del nivel alto sin ayuda.</li>
+<li><b>Derrame</b> de aceite o polímero en la zona Q.</li>
+<li><b>Sobreesfuerzo</b> al levantar sacos de bentonita de 50 kg.</li>
+<li><b>Atrapamiento o golpes</b> en el portón, donde se cruzan el estibador, la gente y los vehículos.</li>
+<li><b>Tropiezo</b> con las estibas del pasillo.</li>
+</ul>
+<h4>Significado de las señales (NTC 1461)</h4>
+<div class="sign"><svg viewBox="0 0 64 64" width="56"><circle cx="32" cy="32" r="28" fill="#fff" stroke="#d62828" stroke-width="7"/><path d="M14 50L50 14" stroke="#d62828" stroke-width="7"/><rect x="18" y="30" width="24" height="5" fill="#333"/></svg><div><b>Prohibición (rojo, círculo):</b> «Prohibido fumar» en la entrada de la zona Q, porque los aceites y la grasa son combustibles.</div></div>
+<div class="sign"><svg viewBox="0 0 64 64" width="56"><circle cx="32" cy="32" r="29" fill="#1d6fd1"/><path d="M20 40c0-10 24-10 24 0M24 28h16" stroke="#fff" stroke-width="5" fill="none"/></svg><div><b>Obligación (azul, círculo):</b> «Uso obligatorio de EPP» (casco, botas, guantes) en la entrada de la bodega.</div></div>
+<div class="sign"><svg viewBox="0 0 64 64" width="56"><path d="M32 4L62 58H2Z" fill="#ffd166" stroke="#222" stroke-width="4"/><path d="M32 22v18" stroke="#222" stroke-width="6"/><circle cx="32" cy="48" r="3.5" fill="#222"/></svg><div><b>Advertencia (amarillo, triángulo):</b> «Riesgo de caída de objetos» en el rack de barras y «Tránsito de estibador» en el portón.</div></div>
+<div class="sign"><svg viewBox="0 0 64 64" width="56"><rect x="2" y="2" width="60" height="60" rx="4" fill="#2a9d5c"/><path d="M18 46V18h20l8 8v20" stroke="#fff" stroke-width="5" fill="none"/></svg><div><b>Salvamento (verde, rectángulo):</b> «Salida de emergencia» en el portón 1 y, con la propuesta, también en el portón 2.</div></div>
+<div class="sign"><svg viewBox="0 0 64 64" width="56"><rect x="2" y="2" width="60" height="60" rx="4" fill="#d62828"/><rect x="24" y="16" width="16" height="36" rx="5" fill="#fff"/><rect x="28" y="10" width="8" height="8" fill="#fff"/></svg><div><b>Equipo contra incendio (rojo, rectángulo):</b> extintor en la oficina y otro (tipo ABC de 20 lb) en la puerta de la zona Q.</div></div>
+<p>La NTC 1461 (ICONTEC, 1987) define estos colores y formas para que cualquiera entienda la señal sin tener que leerla, cosa que sirve en una bodega donde trabaja gente de distintos turnos y contratistas.</p>
+<h4>Hojas de seguridad</h4>
+<p><b>Sí se guardan.</b> Están en una carpeta roja colgada afuera de la zona Q y en una carpeta digital en el computador de la oficina. Las etiquetas y las FDS deben seguir el Sistema Globalmente Armonizado (Naciones Unidas, 2023), que Colombia adoptó con el Decreto 1496 de 2018 (Ministerio del Trabajo, 2018). Como encontré dos fichas desactualizadas, recomiendo revisarlas cada vez que llegue un lote de un proveedor nuevo.</p>`},
+
+indicadores:{t:"9. Tablero de indicadores",h:`
+<p>Escogí cuatro indicadores siguiendo a Mora (2012). Los dos primeros los calculé con los registros de noviembre. Los otros dos los dejé como propuesta, porque hoy la empresa no guarda esos datos.</p>
+<div class="kpi"><div><b>88,2 %</b><small>Pedidos completos · nov.</small></div><div><b>80,0 %</b><small>Exactitud de inventario · conteo 30-nov</small></div><div><b>1,5</b><small>Rotación corona NQ (propuesto)</small></div><div><b>—</b><small>Tiempo de alistamiento (propuesto)</small></div></div>
+<h4>1. Pedidos entregados completos</h4>
+<p><b>Fórmula:</b> vales despachados completos ÷ vales recibidos × 100 · <b>Unidad:</b> % · <b>Fuente:</b> vales de salida · <b>Periodo:</b> noviembre, por semana.</p>
+<div class="bars">
+<div class="r"><span>Semana 1</span><div class="t"><div class="f" style="width:88.5%"></div></div><span>46/52</span></div>
+<div class="r"><span>Semana 2</span><div class="t"><div class="f" style="width:85.5%"></div></div><span>47/55</span></div>
+<div class="r"><span>Semana 3</span><div class="t"><div class="f" style="width:90%"></div></div><span>45/50</span></div>
+<div class="r"><span>Semana 4</span><div class="t"><div class="f" style="width:89.1%"></div></div><span>49/55</span></div>
+</div>
+<p><b>Resultado:</b> 187 ÷ 212 × 100 = <b>88,2 %</b>. <b>Interpretación:</b> más o menos 1 de cada 9 vales salió incompleto, casi siempre por falta de coronas NQ o de filtros. Para una operación donde la máquina no puede parar es bajo; una meta razonable sería pasar del 95 %.</p>
+<h4>2. Exactitud del inventario</h4>
+<p><b>Fórmula:</b> referencias sin diferencia ÷ referencias contadas × 100 · <b>Unidad:</b> % · <b>Fuente:</b> conteo físico contra el Excel · <b>Periodo:</b> conteo del 30 de noviembre, 20 referencias.</p>
+<div class="bars">
+<div class="r"><span>Cuadran</span><div class="t"><div class="f" style="width:80%"></div></div><span>16</span></div>
+<div class="r"><span>No cuadran</span><div class="t"><div class="f p" style="width:20%"></div></div><span>4</span></div>
+</div>
+<p>Las diferencias fueron corona NQ (−1), anillo extractor NQ (−6), guantes (−14 pares) y filtro hidráulico (−1). <b>Resultado:</b> 16 ÷ 20 × 100 = <b>80 %</b>. <b>Interpretación:</b> todas las diferencias son faltantes y coinciden con lo que contó el almacenista de las salidas del turno de noche sin vale. Que falte una corona son $1.450.000.</p>
+<h4>3. Rotación del inventario (propuesto)</h4>
+<p><b>Fórmula:</b> consumo del periodo ÷ inventario promedio · <b>Unidad:</b> veces por mes · <b>Fuente:</b> kárdex en Excel · <b>Periodo:</b> mensual, para los ítems A. Como ejemplo, la corona NQ sería 24 ÷ 16 = 1,5 veces al mes, pero para medirla bien hace falta que el Excel guarde el saldo de cada día.</p>
+<h4>4. Tiempo promedio de alistamiento (propuesto)</h4>
+<p><b>Fórmula:</b> suma de minutos desde que llega el vale hasta que queda en despacho ÷ número de vales · <b>Unidad:</b> minutos por vale · <b>Fuente:</b> hora anotada en el vale (hoy no se anota) · <b>Periodo:</b> semanal. Serviría para comprobar si mover las coronas cerca del picking de verdad ahorra tiempo.</p>`},
+
+alerta:{t:"10. Alerta logística y propuesta de mejora",h:`
+<h4>Problemas encontrados</h4>
+<table><tr><th>Problema</th><th>Impacto (1-5)</th><th>Frecuencia (1-5)</th><th>Prioridad</th></tr>
+<tr><td><b>1.</b> Salidas sin vale en el turno de noche, que causan diferencias de inventario (exactitud 80 %)</td><td class="n">5</td><td class="n">5</td><td class="n"><b>25</b></td></tr>
+<tr><td><b>2.</b> Agotamiento de coronas NQ y filtros por no tener punto de pedido (2 paradas de máquina)</td><td class="n">5</td><td class="n">3</td><td class="n">15</td></tr>
+<tr><td><b>3.</b> Cruce de recepción y despacho en el único portón, con el pasillo bloqueado por estibas</td><td class="n">3</td><td class="n">4</td><td class="n">12</td></tr>
+<tr><td><b>4.</b> FDS desactualizadas en la zona Q</td><td class="n">3</td><td class="n">2</td><td class="n">6</td></tr></table>
+<p>Prioricé el <b>problema 1</b> porque es el que más pesa y además empeora el 2: si el Excel dice que hay coronas que en realidad ya salieron, el almacenista nunca ve que está llegando al punto de pedido.</p>
+<h4>Tecnología que hay hoy</h4>
+<p>Vales en papel, un Excel que se actualiza cuando el almacenista llega al día siguiente y una radio. No hay código de barras ni software. Lo que sí hay es que todos los supervisores tienen celular y en la bodega hay wifi, aunque en la plataforma la señal es mala.</p>
+<h4>Solución: etiquetas QR + vale digital</h4>
+<p>Cada ubicación lleva una etiqueta QR. Quien saca algo escanea la etiqueta con el celular y se le abre el vale ya con la ubicación puesta; solo escribe qué sacó, cuánto, para qué máquina y su nombre. El registro queda con fecha y hora aunque sea de noche y el almacenista no esté. Lo hice sencillo a propósito para que no dependa de comprar un software.</p>
+<h4>Pruébalo aquí</h4>
+<form class="form" id="vale">
+<label>Ubicación (lo pone el QR)<select id="vUb"></select></label>
+<label>Ítem<select id="vIt"></select></label>
+<label>Cantidad<input id="vCa" type="number" min="1" value="1" inputmode="numeric"></label>
+<label>Máquina<select id="vMa"><option>DDH-01</option><option>DDH-02</option></select></label>
+<label>Quién retira<input id="vQu" placeholder="Nombre y cargo"></label>
+<button class="btn alt" type="submit">Registrar salida</button>
+</form>
+<div id="vList"></div>
+<h4>Etiquetas QR de las ubicaciones</h4>
+<div class="qrs" id="qrs"></div>
+<p class="mini">Cada QR abre esta página en el formulario con la ubicación ya escogida. Se pueden imprimir y plastificar.</p>
+<h4>Prueba piloto</h4>
+<p>Se probó durante dos semanas, del 30 de noviembre al 12 de diciembre, con 10 referencias (las A y los anillos extractores):</p>
+<div class="kpi"><div><b>96</b><small>salidas registradas con el QR</small></div><div><b>60 % → 90 %</b><small>exactitud de esas 10 referencias</small></div><div><b>3 min → 1 min 40 s</b><small>tiempo por registro</small></div></div>
+<p>En el conteo final solo una referencia no cuadró (guantes, −4 pares, porque los guantes se siguen sacando a puñados). Los supervisores de noche dijeron que es más rápido que el vale en papel; el que menos lo usó fue el que no tenía datos en el celular.</p>
+<h4>Limitaciones</h4>
+<ul><li>Necesita señal o wifi; sin conexión hay que dejar un vale de papel de respaldo.</li><li>Depende de que la gente quiera usarlo: si alguien saca algo sin escanear, el problema sigue.</li><li>En esta versión de prueba los datos quedan guardados en el navegador de cada celular; para que la información llegue a todos habría que conectarlo a un Google Forms o una hoja compartida.</li></ul>
+<h4>Implementación y sostenibilidad</h4>
+<ul><li>Pasar el formulario a Google Forms conectado al Excel, que no cuesta nada, para que las salidas entren solas al kárdex.</li><li>Capacitar a los supervisores en 15 minutos al inicio de cada turno durante una semana.</li><li>Que el supervisor de turno firme que todo lo que sale de la bodega en su turno queda registrado.</li><li>Medir cada mes la exactitud del inventario con un conteo cíclico de los ítems A y mostrar el resultado en la reunión de seguridad.</li><li>Después, sumar el punto de pedido al Excel para que avise solo cuando una referencia A llegue a su mínimo.</li></ul>`},
+
+refs:{t:"11. Referencias y declaración de uso de IA",h:`
+<div class="ref">
+<p>Ballou, R. H. (2004). <i>Logística: Administración de la cadena de suministro</i> (5.ª ed.). Pearson Educación.</p>
+<p>Chopra, S., & Meindl, P. (2013). <i>Administración de la cadena de suministro: Estrategia, planeación y operación</i> (5.ª ed.). Pearson Educación.</p>
+<p>Frazelle, E. H. (2016). <i>World-class warehousing and material handling</i> (2nd ed.). McGraw-Hill Education.</p>
+<p>Instituto Colombiano de Normas Técnicas y Certificación. (1987). <i>Higiene y seguridad. Colores y señales de seguridad</i> (NTC 1461). ICONTEC.</p>
+<p>Ministerio de Trabajo y Seguridad Social. (1979). <i>Resolución 2400 de 1979, por la cual se establecen algunas disposiciones sobre vivienda, higiene y seguridad en los establecimientos de trabajo</i>.</p>
+<p>Ministerio del Trabajo. (2018). <i>Decreto 1496 de 2018, por el cual se adopta el Sistema Globalmente Armonizado de Clasificación y Etiquetado de Productos Químicos y se dictan otras disposiciones en materia de seguridad química</i>.</p>
+<p>Mora García, L. A. (2012). <i>Indicadores de la gestión logística</i> (2.ª ed.). Ecoe Ediciones.</p>
+<p>Mora García, L. A. (2016). <i>Gestión logística integral: Las mejores prácticas en la cadena de abastecimiento</i> (2.ª ed.). Ecoe Ediciones.</p>
+<p>Naciones Unidas. (2023). <i>Sistema Globalmente Armonizado de Clasificación y Etiquetado de Productos Químicos (SGA)</i> (10.ª ed. rev.).</p>
+</div>
+<h4>Declaración del uso de inteligencia artificial</h4>
+<p>En este trabajo usé una herramienta de inteligencia artificial generativa (Claude, de Anthropic) como apoyo para organizar el contenido, programar la página del plano interactivo y revisar los cálculos de la clasificación ABC y de los indicadores. El caso se desarrolló con autorización de la docente. Revisé toda la información, verifiqué los cálculos y soy responsable del análisis y de las decisiones que se presentan.</p>`}
+};
+
+/* ---------- navegación ---------- */
+const NAV=[["portada","Portada"],["flujo","2 Flujo"],["zonas","3 Zonas"],["recepcion","4 Recepción"],["gestion","5 Gestión"],["abc","6 ABC"],["cargas","7 Cargas"],["seguridad","8 Seguridad"],["indicadores","9 Indicadores"],["alerta","10 Mejora"],["refs","11 Referencias"]];
+$("#nav").innerHTML=NAV.map(([k,l])=>`<button data-go="${k}" class="${k==="portada"?"home":""}">${l}</button>`).join("");
+
+const panel=$("#panel"),veil=$("#veil");
+function showPlano(){$("#portada").style.display="none";$("#plano").classList.add("on");window.scrollTo(0,0)}
+function showPortada(){closeP(false);$("#plano").classList.remove("on");$("#portada").style.display="";window.scrollTo(0,0)}
+function open(k){
+ if(k==="portada"){setH("portada");showPortada();return}
+ const c=P[k];if(!c)return;
+ showPlano();
+ $("#ptitle").textContent=c.t;$("#pbody").innerHTML=c.h;$("#pbody").scrollTop=0;
+ panel.classList.add("on");veil.classList.add("on");panel.setAttribute("aria-hidden","false");
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("act",b.dataset.go===k));
+ if(location.hash!=="#"+k)setH(k);
+ if(k==="alerta")initVale();
+ $("#pclose").focus();
+}
+function closeP(upd){panel.classList.remove("on");veil.classList.remove("on");panel.setAttribute("aria-hidden","true");document.querySelectorAll("#nav button").forEach(b=>b.classList.remove("act"));if(upd!==false)setH("plano")}
+$("#pclose").onclick=()=>closeP();veil.onclick=()=>closeP();
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeP()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();open(b.dataset.go)}});
+$("#btnEntrar").onclick=()=>{setH("plano");showPlano()};
+
+/* ---------- vale QR ---------- */
+const UBIC=["E1","E2","E3","E4","Rack R1","Zona Q","Fondo F"];
+let preUb=null;
+function initVale(){
+ const ub=$("#vUb");ub.innerHTML=UBIC.map(u=>`<option>${u}</option>`).join("");if(preUb){ub.value=preUb;preUb=null}
+ const fill=()=>{const u=ub.value;const items=abc.filter(r=>{const loc=st.mode==="prop"?r.pr:r.ub;return loc.startsWith(u)||loc.includes(" "+u)});$("#vIt").innerHTML=(items.length?items:abc).map(r=>`<option>${r.n}</option>`).join("")};
+ ub.onchange=fill;fill();
+ let list=[];try{list=JSON.parse(localStorage.getItem("valesQR")||"[]")}catch(e){}
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const render=()=>{$("#vList").innerHTML=list.length?`<h4>Salidas registradas</h4><div class="scroll"><table><tr><th>Fecha y hora</th><th>Ubic.</th><th>Ítem</th><th>Cant.</th><th>Máquina</th><th>Retira</th></tr>${list.slice().reverse().map(v=>`<tr><td>${esc(v.f)}</td><td>${esc(v.u)}</td><td>${esc(v.i)}</td><td class="n">${esc(v.c)}</td><td>${esc(v.m)}</td><td>${esc(v.q)}</td></tr>`).join("")}</table></div><button class="btn" id="vClr" type="button">Borrar registros de prueba</button>`:`<p class="mini">Aún no hay salidas registradas en este dispositivo.</p>`;const c=$("#vClr");if(c)c.onclick=()=>{list=[];try{localStorage.removeItem("valesQR")}catch(e){}render()}};
+ render();
+ $("#vale").onsubmit=e=>{e.preventDefault();const q=$("#vQu").value.trim();if(!q){$("#vQu").focus();$("#vQu").placeholder="Escribe quién retira";return}
+  const d=new Date();const f=d.toLocaleDateString("es-CO")+" "+d.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"});
+  list.push({f,u:ub.value,i:$("#vIt").value,c:Math.max(1,parseInt($("#vCa").value)||1),m:$("#vMa").value,q});
+  try{localStorage.setItem("valesQR",JSON.stringify(list))}catch(e){}
+  $("#vQu").value="";render()};
+ const box=$("#qrs");box.innerHTML="";
+ const base=location.href.split("#")[0];
+ UBIC.forEach(u=>{const d=document.createElement("div");d.className="lab";const q=document.createElement("div");d.appendChild(q);const t=document.createElement("b");t.textContent="Ubicación "+u;d.appendChild(t);box.appendChild(d);
+  const url=base+"#vale-"+u.replace(/\s/g,"").toLowerCase();
+  try{new QRCode(q,{text:url,width:110,height:110})}catch(e){q.textContent="QR"}});
+}
+
+/* ---------- rutas ---------- */
+function route(){
+ const h=location.hash.slice(1);
+ if(h.startsWith("vale-")){const code=h.slice(5);preUb=UBIC.find(u=>u.replace(/\s/g,"").toLowerCase()===code)||null;open("alerta");setTimeout(()=>{const f=$("#vale");if(f)f.scrollIntoView()},300);return}
+ if(h==="plano"){showPlano();closeP(false);return}
+ if(h==="portada"||!h){showPortada();return}
+ if(P[h])open(h);
+}
+window.addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
